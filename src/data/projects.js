@@ -27,6 +27,8 @@
  *   tools       array of strings                  — shown in the facts row
  *   comingSoon  true → card + carousel tile show "Coming soon" on the image and don't
  *               link anywhere; there's no /works/:slug page for it yet
+ *   disabled    true → card is greyed out and not clickable, and the project is
+ *               left out of the carousel (its page still exists, just unlinked)
  *   link        optional external link (live site, repo, prototype, Figma file)
  *   linkLabel   optional override; otherwise the label comes from the URL:
  *               Figma → "view prototype", GitHub repo → "view code",
@@ -85,32 +87,99 @@ export function slugify(str) {
 
 const entries = [
   {
-    title: 'The Network State',
-    category: 'Hackathon',
-    year: '2025',
-    date: '2025',
+    title: 'Livio',
+    category: 'UI/UX',
+    date: 'October 2025 – June 2026',
     summary:
-      'Reimagining democratic participation: a mobile app for proposals, voting, and community organising.',
-    cover: '/assets/works/network-state-thumb.png',
-    featured: false,
-    timeline: '3 days',
-    tools: ['Figma', 'Notion'],
-    link: 'https://www.figma.com/design/XXlsv4FtfgyKZ8BArBNryo/California---Network-State-UI?node-id=6934-3136',
-    // gallery: the slices are one continuous design document, so they stack
-    // seamlessly full-width. The standard header + intro paragraph sit above them.
-    gallery: true,
+      'A seasonal-living app for Burt’s Bees that tells you what’s in season where you live: produce, recipes and activities.',
+    // isometric flat-lay: brand-guideline slides (Figma page "BRANDING") around
+    // three phone screens; composed at 2400x1600 outside Figma
+    cover: '/assets/works/livio-cover.jpg',
+    featured: 2,
+    role: 'Product Owner and Lead Designer',
+    timeline: 'October 2025 – June 2026',
+    tools: ['Figma', 'Adobe Illustrator', 'VS Code', 'GitHub', 'Postman', 'Vue 3', 'Notion', 'Trello'],
+    link: 'https://www.figma.com/design/QwtCX9obDCpppvriT8SxbJ/LIVIO-BY-BURT-S-BEES---MELLY?node-id=4804-5262',
+    // team repos owned by anastasiiakovtun; both are private on GitHub, so
+    // visitors without access get a 404 until they're made public
+    repos: [
+      { href: 'https://github.com/anastasiiakovtun/livio-frontend', label: 'frontend' },
+      { href: 'https://github.com/anastasiiakovtun/livio-backend', label: 'backend' },
+    ],
+    // bespoke layout: src/components/case-studies/LivioCase.vue holds the whole
+    // story (process, features, brand, UX mapping, before/after testing); the
+    // intro paragraph below renders above it like on the other projects
+    view: 'livio',
     content: [
       {
         type: 'paragraph',
-        text: 'The Network State was a three-day hackathon sprint built around one question: how can we get, and keep, people engaged in our democracy? Our team’s answer was a mobile app where citizens propose ideas, vote on them and organise around them as a community, backed by a transparent, blockchain-based model of governance. I worked on the concept, wireframes, high-fidelity UI and the prototype.',
+        text: 'Livio is a sub-brand concept for Burt’s Bees: a mobile-first platform that answers one simple question, “what’s in season?”, based on where you live. I created the concept on my own in my 3rd semester. It was picked as one of the top 4 projects, so in the 4th semester we took it further as a team: we ran user tests, reworked the design based on the results, then built it and deployed it.',
       },
-      ...Array.from({ length: 7 }, (_, i) => ({
-        type: 'image',
-        bare: true,
-        src: `/assets/works/network-state-${i + 1}.jpg`,
-        alt: `The Network State case study, section ${i + 1} of 7`,
-      })),
     ],
+  },
+  {
+    title: 'WACH',
+    slug: 'wach',
+    category: 'UI/UX',
+    // TODO confirm: course name (Design Project 2?) and year before publishing
+    date: '2025',
+    summary: 'Your watch collects the data. WACH tells you what it means.',
+    // runner on a track: the unfolded Today screen on a foldable + the live-run
+    // watch face, composited onto a generated photo at 2400×1600
+    cover: '/assets/works/wach/cover-track.jpg',
+    featured: 1,
+    tools: ['Figma'],
+    link: 'https://www.figma.com/design/qrrRfJp4Z8kYEFydP6Hj0b/WACH_DP2?node-id=0-1',
+    // the repo is private on GitHub, so visitors without access get a 404
+    repos: [{ href: 'https://github.com/Melly-Marcelia/wach', label: 'view code' }],
+    // bespoke layout: src/components/case-studies/WachCase.vue holds the whole
+    // story; the intro paragraph below renders above it
+    view: 'wach',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'WACH, a wearables AI coaching hub, is a concept app for runners and joggers. It reads the data your smartwatch already collects and turns it into plain-language coaching: what your body is telling you today, and what to do about it.',
+      },
+    ],
+  },
+  {
+    title: 'Luxcrime',
+    category: 'Website redesign',
+    date: '2025',
+    summary:
+      'A full website redesign for the Indonesian beauty label Luxcrime.',
+    cover: '/assets/works/luxcrime-thumb.mp4',
+    poster: '/assets/works/luxcrime-thumb.jpg',
+    featured: 4,
+    tools: ['Figma'],
+    // /proto/ (not /design/) — opens straight into the presentation view, not the editor
+    link: 'https://www.figma.com/proto/InKuWUX8VWIv5OZsfrr4xf/LUXCRIME-REBRANDING?node-id=75-602',
+    // bespoke layout — see src/components/case-studies/LuxcrimeCase.vue
+    // (content blocks render first, then the bespoke layout)
+    view: 'luxcrime',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'I redesigned the website for Luxcrime, a beloved local beauty brand from Indonesia. As a loyal customer and someone passionate about UI/UX, I approached the project from a user-centric perspective, drawing on my own experiences to create a more intuitive and engaging digital experience.',
+      },
+    ],
+  },
+  {
+    title: 'Drinkety',
+    category: 'Mobile app',
+    date: 'September 2026',
+    summary:
+      'A diary where every fun drink becomes a sticker you can scroll back to.',
+    // overhead shot: pumpkin spice latte in one hand, the other snapping it
+    // with the real calendar screen composited onto the phone
+    cover: '/assets/works/drinkety-cover.jpg',
+    featured: 3,
+    timeline: 'September 2026',
+    link: 'https://github.com/Melly-Marcelia/drinkety',
+    // bespoke layout: src/components/case-studies/DrinketyCase.vue holds the
+    // story (about, problem, how it works, stamps, type & colour, screens, build)
+    view: 'drinkety',
+    content: [],
   },
   {
     title: 'Prestige Resort',
@@ -171,28 +240,6 @@ const entries = [
     ],
   },
   {
-    title: 'Luxcrime',
-    category: 'Website redesign',
-    date: '2025',
-    summary:
-      'A full website redesign for the Indonesian beauty label Luxcrime.',
-    cover: '/assets/works/luxcrime-thumb.mp4',
-    poster: '/assets/works/luxcrime-thumb.jpg',
-    featured: 4,
-    tools: ['Figma'],
-    // /proto/ (not /design/) — opens straight into the presentation view, not the editor
-    link: 'https://www.figma.com/proto/InKuWUX8VWIv5OZsfrr4xf/LUXCRIME-REBRANDING?node-id=75-602',
-    // bespoke layout — see src/components/case-studies/LuxcrimeCase.vue
-    // (content blocks render first, then the bespoke layout)
-    view: 'luxcrime',
-    content: [
-      {
-        type: 'paragraph',
-        text: 'I redesigned the website for Luxcrime, a beloved local beauty brand from Indonesia. As a loyal customer and someone passionate about UI/UX, I approached the project from a user-centric perspective, drawing on my own experiences to create a more intuitive and engaging digital experience.',
-      },
-    ],
-  },
-  {
     title: 'Porche & Ford',
     slug: 'porche',
     category: 'Interaction & motion',
@@ -203,82 +250,6 @@ const entries = [
     featured: false,
     tools: ['Figma'],
     link: 'https://www.figma.com/proto/5tPozF4oFPgH6LsMPYn4qi/PORCHE?node-id=1-76&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
-  },
-
-  {
-    title: 'Livio',
-    category: 'UI/UX',
-    date: 'October 2025 – June 2026',
-    summary:
-      'A seasonal-living app for Burt’s Bees that tells you what’s in season where you live: produce, recipes and activities.',
-    // isometric flat-lay: brand-guideline slides (Figma page "BRANDING") around
-    // three phone screens; composed at 2400x1600 outside Figma
-    cover: '/assets/works/livio-cover.jpg',
-    featured: 2,
-    role: 'Product Owner and Lead Designer',
-    timeline: 'October 2025 – June 2026',
-    tools: ['Figma', 'Adobe Illustrator', 'VS Code', 'GitHub', 'Postman', 'Vue 3', 'Notion', 'Trello'],
-    link: 'https://www.figma.com/design/QwtCX9obDCpppvriT8SxbJ/LIVIO-BY-BURT-S-BEES---MELLY?node-id=4804-5262',
-    // team repos owned by anastasiiakovtun; both are private on GitHub, so
-    // visitors without access get a 404 until they're made public
-    repos: [
-      { href: 'https://github.com/anastasiiakovtun/livio-frontend', label: 'frontend' },
-      { href: 'https://github.com/anastasiiakovtun/livio-backend', label: 'backend' },
-    ],
-    // bespoke layout: src/components/case-studies/LivioCase.vue holds the whole
-    // story (process, features, brand, UX mapping, before/after testing); the
-    // intro paragraph below renders above it like on the other projects
-    view: 'livio',
-    content: [
-      {
-        type: 'paragraph',
-        text: 'Livio is a sub-brand concept for Burt’s Bees: a mobile-first platform that answers one simple question, “what’s in season?”, based on where you live. I created the concept on my own in my 3rd semester. It was picked as one of the top 4 projects, so in the 4th semester we took it further as a team: we ran user tests, reworked the design based on the results, then built it and deployed it.',
-      },
-    ],
-  },
-
-  {
-    title: 'WACH',
-    slug: 'wach',
-    category: 'UI/UX',
-    // TODO confirm: course name (Design Project 2?) and year before publishing
-    date: '2025',
-    summary: 'Your watch collects the data. WACH tells you what it means.',
-    // runner on a track: the unfolded Today screen on a foldable + the live-run
-    // watch face, composited onto a generated photo at 2400×1600
-    cover: '/assets/works/wach/cover-track.jpg',
-    featured: 1,
-    tools: ['Figma'],
-    link: 'https://www.figma.com/design/qrrRfJp4Z8kYEFydP6Hj0b/WACH_DP2?node-id=0-1',
-    // the repo is private on GitHub, so visitors without access get a 404
-    repos: [{ href: 'https://github.com/Melly-Marcelia/wach', label: 'view code' }],
-    // bespoke layout: src/components/case-studies/WachCase.vue holds the whole
-    // story; the intro paragraph below renders above it
-    view: 'wach',
-    content: [
-      {
-        type: 'paragraph',
-        text: 'WACH, a wearables AI coaching hub, is a concept app for runners and joggers. It reads the data your smartwatch already collects and turns it into plain-language coaching: what your body is telling you today, and what to do about it.',
-      },
-    ],
-  },
-
-  {
-    title: 'Drinkety',
-    category: 'Mobile app',
-    date: 'September 2026',
-    summary:
-      'A diary where every fun drink becomes a sticker you can scroll back to.',
-    // overhead shot: pumpkin spice latte in one hand, the other snapping it
-    // with the real calendar screen composited onto the phone
-    cover: '/assets/works/drinkety-cover.jpg',
-    featured: 3,
-    timeline: 'September 2026',
-    link: 'https://github.com/Melly-Marcelia/drinkety',
-    // bespoke layout: src/components/case-studies/DrinketyCase.vue holds the
-    // story (about, problem, how it works, stamps, type & colour, screens, build)
-    view: 'drinkety',
-    content: [],
   },
   {
     title: 'Rezepe',
@@ -668,6 +639,35 @@ const entries = [
     summary: 'A mobile app, currently in the works.',
     featured: false,
     comingSoon: true,
+  },
+  {
+    title: 'The Network State',
+    category: 'Hackathon',
+    year: '2025',
+    date: '2025',
+    summary:
+      'Reimagining democratic participation: a mobile app for proposals, voting, and community organising.',
+    cover: '/assets/works/network-state-thumb.png',
+    featured: false,
+    disabled: true,
+    timeline: '3 days',
+    tools: ['Figma', 'Notion'],
+    link: 'https://www.figma.com/design/XXlsv4FtfgyKZ8BArBNryo/California---Network-State-UI?node-id=6934-3136',
+    // gallery: the slices are one continuous design document, so they stack
+    // seamlessly full-width. The standard header + intro paragraph sit above them.
+    gallery: true,
+    content: [
+      {
+        type: 'paragraph',
+        text: 'The Network State was a three-day hackathon sprint built around one question: how can we get, and keep, people engaged in our democracy? Our team’s answer was a mobile app where citizens propose ideas, vote on them and organise around them as a community, backed by a transparent, blockchain-based model of governance. I worked on the concept, wireframes, high-fidelity UI and the prototype.',
+      },
+      ...Array.from({ length: 7 }, (_, i) => ({
+        type: 'image',
+        bare: true,
+        src: `/assets/works/network-state-${i + 1}.jpg`,
+        alt: `The Network State case study, section ${i + 1} of 7`,
+      })),
+    ],
   },
 ]
 

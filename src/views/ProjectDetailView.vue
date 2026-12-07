@@ -1,7 +1,10 @@
 <script setup>
 import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { caseStudies as projects, getProject } from '@/data/projects'
+import { caseStudies, getProject } from '@/data/projects'
+
+// prev/next arrows skip parked (disabled) projects
+const projects = caseStudies.filter((p) => !p.disabled)
 import AppText from '@/components/ui/AppText.vue'
 import AppTag from '@/components/ui/AppTag.vue'
 import CoverMedia from '@/components/ui/CoverMedia.vue'

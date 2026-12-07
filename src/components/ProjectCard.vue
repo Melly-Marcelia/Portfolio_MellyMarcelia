@@ -16,12 +16,21 @@ const uid = useId()
 </script>
 
 <template>
-  <!-- coming-soon projects have no page yet: a plain card, not a link -->
+  <!-- coming-soon projects have no page yet, disabled ones are parked for now:
+       either way a plain card, not a link -->
   <component
-    :is="project.comingSoon ? 'div' : RouterLink"
-    :to="project.comingSoon ? undefined : { name: 'project', params: { slug: project.slug } }"
+    :is="project.comingSoon || project.disabled ? 'div' : RouterLink"
+    :to="
+      project.comingSoon || project.disabled
+        ? undefined
+        : { name: 'project', params: { slug: project.slug } }
+    "
     class="card"
-    :class="{ 'card--soon': project.comingSoon }"
+    :class="{
+      'card--soon': project.comingSoon || project.disabled,
+      'card--disabled': project.disabled,
+    }"
+    :aria-disabled="project.disabled ? 'true' : undefined"
   >
     <div class="card__media">
       <CoverMedia
@@ -281,6 +290,13 @@ const uid = useId()
     var(--color-mat-alt) 0.75rem,
     var(--color-mat-alt) 1.5rem
   );
+}
+
+/* parked project: greyed out and not clickable */
+.card--disabled {
+  cursor: default;
+  opacity: 0.55;
+  filter: grayscale(1);
 }
 
 /* sits over the cover (or the striped placeholder) */

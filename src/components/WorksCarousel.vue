@@ -19,7 +19,7 @@ const SECONDS_PER_TILE = 5
 const RESUME_AFTER_MS = 1800
 const DRAG_THRESHOLD = 6
 
-const items = computed(() => caseStudies)
+const items = computed(() => caseStudies.filter((p) => !p.disabled))
 
 const viewport = ref(null)
 const track = ref(null)
