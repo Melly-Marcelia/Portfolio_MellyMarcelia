@@ -200,8 +200,6 @@ onBeforeUnmount(() => {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   cursor: grab;
-  /* soft fade at both edges so tiles drift in and out, not get cut */
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
 }
 .carousel::-webkit-scrollbar {
   display: none;
@@ -342,7 +340,6 @@ onBeforeUnmount(() => {
 /* reduced motion: no drift — a plain swipeable row of the real list */
 @media (prefers-reduced-motion: reduce) {
   .carousel {
-    mask-image: none;
     cursor: auto;
   }
   .carousel__track {
