@@ -43,6 +43,9 @@ const uid = useId()
       />
       <span class="card__placeholder"></span>
       <span v-if="project.comingSoon" class="card__soon">Coming soon</span>
+      <span v-else-if="project.disabled" class="card__soon card__soon--pill">
+        <span>Under maintenance</span>
+      </span>
     </div>
 
     <div class="card__body">
@@ -290,6 +293,14 @@ const uid = useId()
     var(--color-mat-alt) 0.75rem,
     var(--color-mat-alt) 1.5rem
   );
+}
+
+/* over a cover photo the label needs its own backdrop to stay readable */
+.card__soon--pill > span {
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg, #fff) 88%, transparent);
+  color: var(--color-ink, #222);
 }
 
 /* parked project: greyed out and not clickable */

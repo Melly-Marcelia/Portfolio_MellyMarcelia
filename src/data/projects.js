@@ -27,8 +27,8 @@
  *   tools       array of strings                  — shown in the facts row
  *   comingSoon  true → card + carousel tile show "Coming soon" on the image and don't
  *               link anywhere; there's no /works/:slug page for it yet
- *   disabled    true → card is greyed out and not clickable, and the project is
- *               left out of the carousel (its page still exists, just unlinked)
+ *   disabled    true → card is greyed out, labelled "Under maintenance" and not
+ *               clickable, and the project is left out of the carousel (its page still exists, just unlinked)
  *   link        optional external link (live site, repo, prototype, Figma file)
  *   linkLabel   optional override; otherwise the label comes from the URL:
  *               Figma → "view prototype", GitHub repo → "view code",
