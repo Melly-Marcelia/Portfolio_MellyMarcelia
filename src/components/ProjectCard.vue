@@ -148,11 +148,6 @@ const uid = useId()
     box-shadow var(--transition);
 }
 
-/* dark paper: the tooth catches light instead of graphite */
-:global(:root[data-theme='dark']) .card {
-  --paper-tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='t' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95 .7' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .95  0 0 0 0 .95  0 0 0 .26 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
-}
-
 /* ---- sketched outline ------------------------------------------------ */
 .card__sketch {
   position: absolute;

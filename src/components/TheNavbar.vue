@@ -2,10 +2,7 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { site } from '@/data/site'
 import AppButton from '@/components/ui/AppButton.vue'
-import { useTheme } from '@/composables/useTheme'
 import { logoSlot, menuOpen as open, LOGO_RATIO } from '@/composables/useBrandLogo'
-
-const { theme, toggleTheme } = useTheme()
 
 const scrolled = ref(false)
 // Empty slot the logo (BrandLogo.vue) docks into — see public/assets/README.md
@@ -79,41 +76,6 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="nav__end">
-          <button
-            type="button"
-            class="nav__theme"
-            role="switch"
-            :aria-checked="theme === 'dark'"
-            :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-            @click="toggleTheme($event)"
-          >
-            <span class="nav__theme-track">
-              <svg
-                class="nav__theme-ico nav__theme-ico--sun"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 3v1.5M12 19.5V21M4.5 4.5l1 1M18.5 18.5l1 1M3 12h1.5M19.5 12H21M4.5 19.5l1-1M18.5 5.5l1-1"
-                />
-              </svg>
-              <svg
-                class="nav__theme-ico nav__theme-ico--moon"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z" />
-              </svg>
-              <span class="nav__theme-knob" />
-            </span>
-          </button>
-
           <AppButton
             class="nav__cta"
             :to="{ name: 'contact' }"
@@ -246,70 +208,6 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
-}
-
-.nav__theme {
-  flex: none;
-  padding: 4px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  border-radius: var(--radius-pill);
-}
-
-.nav__theme-track {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 3.375rem;
-  height: 1.875rem;
-  padding: 0 7px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
-  transition:
-    background var(--transition),
-    border-color var(--transition);
-}
-
-.nav__theme:hover .nav__theme-track {
-  border-color: var(--color-ink);
-}
-
-.nav__theme-ico {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: var(--color-ink-faint);
-  transition: color var(--transition), opacity var(--transition);
-}
-
-/* fade the icon the knob is covering */
-.nav__theme[aria-checked='false'] .nav__theme-ico--sun,
-.nav__theme[aria-checked='true'] .nav__theme-ico--moon {
-  opacity: 0;
-}
-
-.nav__theme-knob {
-  position: absolute;
-  top: 50%;
-  left: 3px;
-  width: 1.5rem;
-  height: 1.5rem;
-  transform: translateY(-50%);
-  border-radius: 50%;
-  background: var(--color-ink);
-  box-shadow: 0 1px 4px rgba(var(--c-seed-rgb), 0.25);
-  transition: transform 0.3s var(--ease-soft);
-}
-
-.nav__theme[aria-checked='true'] .nav__theme-knob {
-  transform: translateY(-50%) translateX(1.5rem);
-}
-
-.nav__theme:focus-visible {
-  outline: 2px solid var(--color-leaf);
-  outline-offset: 2px;
 }
 
 .nav__toggle {

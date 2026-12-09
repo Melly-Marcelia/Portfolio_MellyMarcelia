@@ -23,7 +23,6 @@
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
-import { useTheme } from '@/composables/useTheme'
 import { useGalleryFeedback } from '@/composables/useGalleryFeedback'
 import { startHandControl } from '@/composables/useHandControl'
 
@@ -61,7 +60,6 @@ const counter = computed(
     `${String(active.value + 1).padStart(2, '0')} / ${String(props.items.length).padStart(2, '0')}`,
 )
 
-const { theme } = useTheme()
 const feedback = useGalleryFeedback()
 
 const hint = computed(() => {
@@ -666,18 +664,6 @@ watch(viewer, async (open) => {
     stage.value?.focus({ preventScroll: true })
   }
 })
-
-// sync, so the materials are recoloured before the theme-switch view
-// transition snapshots the page (otherwise the canvas reveals a frame late)
-watch(theme, () => {
-  if (!renderer) return
-  const haze = cssColor('--color-bg', '#fcfbfa')
-  const edge = cssColor('--color-ink', '#1a1517')
-  slots.forEach((s) => {
-    s.mats.haze.color.set(haze)
-    s.mats.edge.color.set(edge)
-  })
-}, { flush: 'sync' })
 
 onMounted(() => {
   try {

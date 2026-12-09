@@ -74,15 +74,6 @@
   transform: translate3d(0, -8px, 0);
 }
 
-/* ---- theme switch (useTheme) ---------------------------------------- */
-/* no default cross-fade: the new palette is revealed by a clip-path circle
-   growing out of the toggle, animated from JS */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 /* ---- first-paint entrance ----------------------------------------- */
 @keyframes rise-in {
   from {
@@ -314,9 +305,6 @@
     filter: none;
     transform: none;
     transition: none;
-  }
-  ::view-transition-group(root) {
-    animation: none;
   }
   .enter-rise,
   .enter-left,
