@@ -252,6 +252,34 @@ const entries = [
     link: 'https://www.figma.com/proto/5tPozF4oFPgH6LsMPYn4qi/PORCHE?node-id=1-76&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
   },
   {
+    title: 'The Network State',
+    category: 'Hackathon',
+    year: '2025',
+    date: '2025',
+    summary:
+      'Reimagining democratic participation: a mobile app for proposals, voting, and community organising.',
+    cover: '/assets/works/network-state-thumb.png',
+    featured: false,
+    timeline: '3 days',
+    tools: ['Figma', 'Notion'],
+    link: 'https://www.figma.com/design/XXlsv4FtfgyKZ8BArBNryo/California---Network-State-UI?node-id=6934-3136',
+    // gallery: the slices are one continuous design document, so they stack
+    // seamlessly full-width. The standard header + intro paragraph sit above them.
+    gallery: true,
+    content: [
+      {
+        type: 'paragraph',
+        text: 'The Network State was a three-day hackathon sprint built around one question: how can we get, and keep, people engaged in our democracy? Our team’s answer was a mobile app where citizens propose ideas, vote on them and organise around them as a community, backed by a transparent, blockchain-based model of governance. I worked on the concept, wireframes, high-fidelity UI and the prototype.',
+      },
+      ...Array.from({ length: 7 }, (_, i) => ({
+        type: 'image',
+        bare: true,
+        src: `/assets/works/network-state-${i + 1}.jpg`,
+        alt: `The Network State case study, section ${i + 1} of 7`,
+      })),
+    ],
+  },
+  {
     title: 'Rezepe',
     category: 'UI/UX',
     date: '2024',
@@ -639,35 +667,6 @@ const entries = [
     summary: 'A mobile app, currently in the works.',
     featured: false,
     comingSoon: true,
-  },
-  {
-    title: 'The Network State',
-    category: 'Hackathon',
-    year: '2025',
-    date: '2025',
-    summary:
-      'Reimagining democratic participation: a mobile app for proposals, voting, and community organising.',
-    cover: '/assets/works/network-state-thumb.png',
-    featured: false,
-    disabled: true,
-    timeline: '3 days',
-    tools: ['Figma', 'Notion'],
-    link: 'https://www.figma.com/design/XXlsv4FtfgyKZ8BArBNryo/California---Network-State-UI?node-id=6934-3136',
-    // gallery: the slices are one continuous design document, so they stack
-    // seamlessly full-width. The standard header + intro paragraph sit above them.
-    gallery: true,
-    content: [
-      {
-        type: 'paragraph',
-        text: 'The Network State was a three-day hackathon sprint built around one question: how can we get, and keep, people engaged in our democracy? Our team’s answer was a mobile app where citizens propose ideas, vote on them and organise around them as a community, backed by a transparent, blockchain-based model of governance. I worked on the concept, wireframes, high-fidelity UI and the prototype.',
-      },
-      ...Array.from({ length: 7 }, (_, i) => ({
-        type: 'image',
-        bare: true,
-        src: `/assets/works/network-state-${i + 1}.jpg`,
-        alt: `The Network State case study, section ${i + 1} of 7`,
-      })),
-    ],
   },
 ]
 
