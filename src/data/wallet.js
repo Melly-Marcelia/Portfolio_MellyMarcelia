@@ -65,6 +65,6 @@ export const idCard = {
   photo: '/assets/about/id-photo.jpg',
   fields: [
     { label: 'Born in', value: 'Jakarta, Indonesia' },
-    { label: 'Based in', value: 'Brussels, Belgium' },
+    { label: 'Based in', value: 'Brussels, Belgium', wide: true },
   ],
 }
