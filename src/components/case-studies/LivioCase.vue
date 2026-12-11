@@ -7,8 +7,9 @@
  * opening with an outlined pill and a two-tone statement (the point in ink,
  * the rest dimmed) set in the headline face, then one strong visual:
  *
- *  question → arc panel (signals | mark | gap, answer, proof)
- *  process → four-column roadmap
+ *  question → research notes pinned up (three signals), then the problem,
+ *             my idea and the interview score circled in pencil
+ *  process → two semester cards (solo | team) with a handwritten turning point
  *  app → a big onboarding panel, a giant For You headline over the phones,
  *        then Nourish and Activities on a brown band
  *  brand → the mark on its construction grid, 2×2 tiles, guideline pages
@@ -47,16 +48,31 @@ onMounted(() => {
 })
 
 const trends = [
-  { tag: 'Going mainstream', title: 'Seasonal food', text: 'Seasonal and local food is no longer niche: people link it to quality, health and sustainability.' },
-  { tag: 'Reconnecting', title: 'Nature', text: 'Mindful living, time outdoors and nature-based wellbeing are becoming answers to stress and burnout.' },
-  { tag: 'Growing fast', title: 'Wellness apps', text: 'People already use, and pay for, digital tools that help with sleep, food and mental health.' },
+  { tag: 'going mainstream', title: 'Seasonal food', text: 'Eating local and seasonal isn’t niche anymore. People connect it with better quality, health and sustainability.' },
+  { tag: 'reconnecting', title: 'Nature', text: 'More and more people turn to slow living and time outdoors to deal with stress and burnout.' },
+  { tag: 'growing fast', title: 'Wellness apps', text: 'People already use apps for their sleep, food and mental health, and plenty of them pay for it.' },
 ]
 
-const steps = [
-  { sem: '3', who: 'solo', title: 'Research & concept', text: 'Company study, trend research and concept interviews.' },
-  { sem: '3', who: 'solo', title: 'Brand & hi-fi UI', text: 'A new logo, a full design system and a clickable hi-fi prototype.' },
-  { sem: '4', who: 'team', title: 'Testing & rework', text: 'User tests, then the UI reworked from the results.' },
-  { sem: '4', who: 'team', title: 'Build & deploy', text: 'Frontend and backend, deployed on Vercel.' },
+// the two halves of the project: semester 3 on my own, semester 4 as a team
+const phases = [
+  {
+    key: 'solo',
+    sem: '3',
+    who: 'just me',
+    steps: [
+      { n: 1, title: 'Research & concept', text: 'I studied Burt’s Bees, dug into trends and ran concept interviews.' },
+      { n: 2, title: 'Brand & hi-fi UI', text: 'I designed a new logo, a full design system and a clickable hi-fi prototype.' },
+    ],
+  },
+  {
+    key: 'team',
+    sem: '4',
+    who: 'with Anastasiia & Vy',
+    steps: [
+      { n: 3, title: 'Testing & rework', text: 'We tested the app with users and reworked the UI based on what we learned.' },
+      { n: 4, title: 'Build & deploy', text: 'We built the frontend and the backend, then deployed it on Vercel.' },
+    ],
+  },
 ]
 
 const features = [
@@ -199,104 +215,102 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
 
 <template>
   <div class="lv">
-    <!-- ── the question: statement, then signals → gap → answer around the mark ── -->
+    <!-- ── the question: research notes pinned up, then the problem and my idea ── -->
     <section class="lv-sec">
       <div class="lv-wrap">
-        <div class="lv-head lv-head--end">
+        <div class="lv-head lv-head--end lv-head--wide">
           <span v-reveal class="lv-pill">The question</span>
           <h2 v-reveal="1" class="lv-say">
-            Burt’s Bees has made lives better, naturally, for over 40 years,
-            <span class="lv-dim">mostly through physical products.</span>
-            What if it could help <em>beyond</em> the shelves?
+            Burt’s Bees has been making lives better, naturally, for over 40 years,
+            <span class="lv-dim">mostly through products on a shelf.</span>
+            I wondered if it could help <em>beyond</em> the shelves.
           </h2>
         </div>
 
-        <div v-reveal class="lv-qa">
-          <div class="lv-qa__side">
-            <p class="lv-qa__label">Trend research · three signals</p>
-            <ol class="lv-qa__signals">
-              <li v-for="t in trends" :key="t.title">
+        <div class="lv-ask">
+          <div class="lv-ask__found">
+            <p v-reveal class="lv-ask__label">What my trend research kept pointing to</p>
+            <ul class="lv-notes">
+              <li v-for="(t, i) in trends" :key="t.title" v-reveal="i" class="lv-note">
                 <h3>{{ t.title }}</h3>
-                <small>{{ t.tag }}</small>
+                <span class="lv-note__tag">{{ t.tag }}</span>
                 <p>{{ t.text }}</p>
               </li>
-            </ol>
+            </ul>
           </div>
 
-          <div class="lv-qa__arc" aria-hidden="true">
-            <svg viewBox="0 0 100 400" preserveAspectRatio="none">
-              <path d="M98 4 A 96 196 0 0 0 98 396" />
-            </svg>
-            <i class="lv-qa__dot lv-qa__dot--top" />
-            <i class="lv-qa__dot lv-qa__dot--mid" />
-            <i class="lv-qa__dot lv-qa__dot--bot" />
-            <span class="lv-mark lv-qa__mark" v-html="mark" />
-          </div>
-
-          <div class="lv-qa__side lv-qa__side--answer">
-            <article>
-              <p class="lv-qa__label">The gap</p>
-              <p class="lv-qa__point">
-                <span>
-                  Seasonal living resonates emotionally, but people struggle to keep it up. Generic advice
-                  ignores where they live, and the information they need is scattered across the internet.
-                </span>
+          <div class="lv-ask__think">
+            <div v-reveal class="lv-ask__block">
+              <p class="lv-ask__label">The problem</p>
+              <p class="lv-ask__text">
+                People love the idea of living with the seasons, but they find it hard to keep up. Most advice
+                has nothing to do with where they actually live, and what they need is scattered all over the
+                internet.
               </p>
-            </article>
-            <article>
-              <p class="lv-qa__label">The answer</p>
-              <p class="lv-qa__point">
-                <span>
-                  One place that tells you what’s in season where you live, what to cook with it and what to
-                  do outside, from a brand people already trust. Burt Shavitz himself lived in rhythm with the
-                  seasons.
-                </span>
-              </p>
-            </article>
-            <div class="lv-meter">
-              <p class="lv-meter__text">
-                average answer to <em>“How likely would you be to use an app like Livio?”</em>
-                in 3 concept interviews
-              </p>
-              <div class="lv-meter__bar" role="img" aria-label="4 out of 5"><i /></div>
-              <p class="lv-meter__num">4<span>/5</span></p>
             </div>
+            <div v-reveal="1" class="lv-ask__block">
+              <p class="lv-ask__label">My idea</p>
+              <p class="lv-ask__text">
+                One app that tells you <mark class="lv-hi">what’s in season where you live</mark>, what to cook
+                with it and what to do outside, from a brand people already trust. It suits Burt’s Bees, too:
+                Burt Shavitz himself lived in rhythm with the seasons.
+              </p>
+            </div>
+            <figure v-reveal="2" class="lv-score">
+              <p class="lv-score__num" role="img" aria-label="4 out of 5">
+                <span aria-hidden="true">4<small>/5</small></span>
+                <svg class="lv-score__ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <path d="M78 9 C 34 6, 5 22, 7 52 C 9 83, 52 96, 104 93 C 156 90, 195 71, 193 44 C 191 17, 148 3, 98 6 C 86 7, 76 10, 68 15" filter="url(#pencil-tooth)" />
+                </svg>
+              </p>
+              <figcaption>
+                The average answer to <em>“How likely would you be to use an app like Livio?”</em> across my 3
+                concept interviews.
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── the process: a roadmap of four columns ── -->
+    <!-- ── the process: semester 3 on my own → semester 4 as a team ── -->
     <section class="lv-sec">
       <div class="lv-wrap">
         <div class="lv-head lv-head--center">
           <span v-reveal class="lv-pill">The process</span>
           <h2 v-reveal="1" class="lv-say">
-            From solo <span class="lv-dim">concept</span> to team <span class="lv-dim">build.</span>
+            Started <span class="lv-dim">on my own,</span> built <span class="lv-dim">as a team.</span>
           </h2>
           <p v-reveal="2" class="lv-lead">
-            I shaped Livio on my own in semester 3. It was picked as one of the top 4 projects, so in
-            semester 4 it became a team project with Anastasiia Kovtun and Vy Nguyen: tested with real
-            users, reworked and built.
+            In semester 3, Livio was just me: the research, the concept, the brand and the UI. It was picked
+            as one of the top 4 projects, so in semester 4 I carried it on with Anastasiia Kovtun and Vy Nguyen.
+            Together we tested it with real users, reworked the design and built it.
           </p>
         </div>
 
-        <ol class="lv-road">
-          <li v-for="(st, i) in steps" :key="st.title" v-reveal="i" :class="{ 'is-last': i === steps.length - 1 }">
-            <p class="lv-road__big"><span class="lv-dim">Semester</span> {{ st.sem }}</p>
-            <h3>{{ st.title }}</h3>
-            <div class="lv-road__bar" aria-hidden="true">
-              <i>↗</i>
-              <i class="lv-road__end">{{ String(i + 1).padStart(2, '0') }}</i>
+        <div class="lv-path">
+          <template v-for="(ph, p) in phases" :key="ph.key">
+            <p v-if="p" v-reveal="1" class="lv-path__turn">
+              <span>picked as one of the top 4 projects!</span>
+              <svg viewBox="0 0 120 50" aria-hidden="true" focusable="false">
+                <path d="M6 36 C 30 10, 72 6, 108 25" filter="url(#pencil-tooth)" />
+                <path d="M94 13 L 109 26 L 91 33" filter="url(#pencil-tooth)" />
+              </svg>
+            </p>
+            <div v-reveal="p ? 2 : 0" class="lv-phase" :class="`lv-phase--${ph.key}`">
+              <div class="lv-phase__head">
+                <h3 class="lv-phase__sem">Semester {{ ph.sem }}</h3>
+                <p class="lv-phase__who">{{ ph.who }}</p>
+              </div>
+              <ol class="lv-phase__steps">
+                <li v-for="st in ph.steps" :key="st.n">
+                  <span class="lv-phase__n" aria-hidden="true">{{ st.n }}</span>
+                  <h4>{{ st.title }}</h4>
+                  <p>{{ st.text }}</p>
+                </li>
+              </ol>
             </div>
-            <span class="lv-chip">{{ st.who }}</span>
-            <p>{{ st.text }}</p>
-          </li>
-        </ol>
-
-        <div v-reveal class="lv-road__foot">
-          <p><span class="lv-dim">Turning point:</span> picked as one of the top 4 projects</p>
-          <p>Solo → team</p>
+          </template>
         </div>
       </div>
     </section>
@@ -734,9 +748,9 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
 .lv-giant,
 .lv-quote,
 .lv-type--head,
-.lv-meter__num,
-.lv-road .lv-road__big,
-.lv-qa__signals h3 {
+.lv-note h3,
+.lv-score__num,
+.lv-phase__sem {
   font-family: var(--serif);
   font-variation-settings: 'SOFT' 100, 'WONK' 0;
 }
@@ -823,6 +837,11 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
   text-align: right;
 }
 
+/* the question's statement runs wider, so it sits in fewer lines */
+.lv-head--wide {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
 .lv-head--center {
   display: flex;
   flex-direction: column;
@@ -885,253 +904,278 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
   background: #0e0d0d;
 }
 
-/* ---- the question: signals | arc + mark | gap, answer, proof ---- */
-.lv-qa {
+/* ---- the question: research notes | the problem, my idea, the score ---- */
+.lv-ask {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(8rem, 16vw, 14rem) minmax(0, 1fr);
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--panel);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
-.lv-qa__side {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-}
-
-/* positioned so it paints over the mark, which tucks in behind its edge */
-.lv-qa__side--answer {
-  position: relative;
-  justify-content: center;
-  background:
-    radial-gradient(40% 35% at 10% 55%, rgba(255, 210, 3, 0.4), transparent 70%),
-    #faf4ea;
-}
-
-.lv-qa__label {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.lv-qa__signals {
-  list-style: none;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-}
-
-/* the middle signal sits further out, following the arc */
-.lv-qa__signals li:nth-child(odd) {
-  padding-left: clamp(0rem, 3vw, 2.5rem);
-}
-
-.lv-qa__signals h3 {
-  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.8rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.lv-qa__signals small {
-  display: block;
-  margin: 0.15rem 0 0.35rem;
-  font-size: 0.78rem;
-  color: var(--red);
-}
-
-.lv-qa__signals p {
-  max-width: 30ch;
+.lv-ask__label {
+  margin-bottom: 1.1rem;
   font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--soft);
+  font-weight: 500;
+  color: var(--dim);
 }
 
-.lv-qa__point {
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--soft);
+/* each signal is a note taped to the wall, none of them quite straight */
+.lv-notes {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2rem);
+  padding: 0.6rem 0 0;
+  list-style: none;
 }
 
-.lv-qa__arc {
+.lv-note {
   position: relative;
-  margin-block: clamp(2rem, 5vw, 4rem);
+  max-width: 28rem;
+  padding: 1.5rem 1.5rem 1.4rem;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 1rem 1.5rem -1.1rem rgba(59, 48, 45, 0.45);
+  rotate: -1.2deg;
 }
 
-.lv-qa__arc svg {
+.lv-note:nth-child(2) {
+  margin-left: clamp(1rem, 6vw, 4rem);
+  rotate: 1deg;
+}
+
+.lv-note:nth-child(3) {
+  margin-left: clamp(0.4rem, 2.5vw, 1.5rem);
+  rotate: -0.5deg;
+}
+
+/* a strip of tape holding it up */
+.lv-note::before {
+  content: '';
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  width: 4.75rem;
+  height: 1.25rem;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(255, 210, 3, 0.5);
+  box-shadow: 0 1px 2px rgba(59, 48, 45, 0.08);
+}
+
+.lv-note:nth-child(2)::before {
+  left: 38%;
+  rotate: 4deg;
+}
+
+.lv-note h3 {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* scribbled next to the title */
+.lv-note__tag {
+  display: inline-block;
+  margin: 0.15rem 0 0.55rem;
+  color: var(--red);
+  font-family: var(--font-hand);
+  font-size-adjust: var(--hand-size-adjust);
+  -webkit-text-stroke: var(--hand-stroke) currentColor;
+  font-size: 0.78rem;
+  line-height: 1.9;
+  rotate: -2deg;
+}
+
+.lv-note p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+.lv-ask__think {
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.75rem);
+}
+
+.lv-ask__text {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* a highlighter stroke, a little uneven */
+.lv-hi {
+  padding: 0 0.15em;
+  background: linear-gradient(100deg, rgba(255, 210, 3, 0) 0.3%, rgba(255, 210, 3, 0.55) 2%, rgba(255, 210, 3, 0.4) 96%, rgba(255, 210, 3, 0) 99.5%);
+  background-size: 100% 0.62em;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* the interview score, circled in pencil */
+.lv-score {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px dashed var(--line);
+}
+
+.lv-score__num {
+  position: relative;
+  flex: none;
+  padding: 0.55rem 1.1rem 0.45rem;
+  color: var(--red);
+  font-size: clamp(2.8rem, 2.2rem + 2vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.lv-score__num small {
+  margin-left: 0.05em;
+  color: var(--dim);
+  font-size: 0.5em;
+}
+
+.lv-score__ring {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  rotate: -4deg;
 }
 
-.lv-qa__arc path {
-  fill: none;
-  stroke: rgba(59, 48, 45, 0.4);
-  stroke-width: 1;
+.lv-score__ring path {
   vector-effect: non-scaling-stroke;
 }
 
-.lv-qa__dot {
-  position: absolute;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--red);
-  translate: -50% -50%;
-}
-
-.lv-qa__dot--top { top: 1%; left: 98%; }
-.lv-qa__dot--mid { top: 50%; left: 2%; }
-.lv-qa__dot--bot { top: 99%; left: 98%; }
-
-.lv-qa__mark {
-  position: absolute;
-  top: 50%;
-  left: 62%;
-  width: 150%;
-  translate: -50% -50%;
-  color: var(--red);
-  filter: drop-shadow(0 1.5rem 2rem rgba(219, 0, 50, 0.25));
-}
-
-/* the proof: a bar filled to four fifths */
-.lv-meter {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.lv-meter__text {
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--soft);
-}
-
-.lv-meter__text em {
-  font-style: normal;
-  color: var(--ink);
-}
-
-.lv-meter__bar {
-  position: relative;
-  height: 1rem;
-  margin-top: 1rem;
-  background: repeating-linear-gradient(90deg, rgba(59, 48, 45, 0.25) 0 1px, transparent 1px 7px);
-}
-
-.lv-meter__bar i {
-  position: absolute;
-  inset: 0 20% 0 0;
-  background: linear-gradient(90deg, var(--yellow), var(--red));
-  transform-origin: left;
-  transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1) 0.4s;
-}
-
-.lv-qa.reveal:not(.is-revealed) .lv-meter__bar i {
-  transform: scaleX(0);
-}
-
-.lv-meter__num {
-  margin-top: 0.5rem;
-  font-size: clamp(2.8rem, 2rem + 2.8vw, 4.4rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--red);
-}
-
-.lv-meter__num span {
-  font-size: 0.5em;
-  color: var(--dim);
-}
-
-/* ---- the process: a roadmap of four columns split by hairlines ---- */
-.lv-road {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.lv-road li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
-  padding: 0.25rem clamp(1rem, 2.5vw, 1.75rem) 1rem;
-  border-left: 1px solid var(--line);
-}
-
-.lv-road li:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.lv-road h3 {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.lv-road p {
-  font-size: 0.86rem;
+.lv-score figcaption {
+  font-size: 0.88rem;
   line-height: 1.6;
   color: var(--soft);
 }
 
-.lv-road .lv-road__big {
-  margin-bottom: clamp(2rem, 6vw, 4.5rem);
-  font-size: clamp(1.8rem, 1.35rem + 1.5vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+.lv-score figcaption em {
+  font-style: normal;
   color: var(--ink);
 }
 
-/* a fading bar from an arrow to a numbered knob; the last one is filled */
-.lv-road__bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  height: 2.2rem;
-  border-radius: 62.4375rem;
-  background: linear-gradient(90deg, transparent 8%, rgba(249, 236, 216, 0.95) 70%);
-}
-
-.lv-road__bar i {
+/* ---- the process: semester 3 → semester 4 ---- */
+.lv-path {
   display: grid;
-  place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background: #fff;
-  font-size: 0.72rem;
-  font-style: normal;
-  font-weight: 600;
-  box-shadow: 0 1px 4px rgba(59, 48, 45, 0.12);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
 }
 
-.lv-road .is-last .lv-road__bar {
-  background: linear-gradient(90deg, transparent 6%, var(--yellow) 30%, var(--red) 100%);
+.lv-phase {
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--radius);
+  background: var(--panel);
 }
 
-.lv-road .is-last .lv-road__end {
-  background: var(--red);
-  color: #fff;
-  box-shadow: 0 0 0 3px #fff;
+.lv-phase--team {
+  background: var(--cream);
 }
 
-.lv-road__foot {
+.lv-phase__head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  margin-top: clamp(2.5rem, 6vw, 4rem);
-  font-size: 0.95rem;
+  gap: 0.25rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lv-phase__sem {
+  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
   font-weight: 500;
+  line-height: 1.15;
+}
+
+.lv-phase__who {
+  color: var(--red);
+  font-family: var(--font-hand);
+  font-size-adjust: var(--hand-size-adjust);
+  -webkit-text-stroke: var(--hand-stroke) currentColor;
+  font-size: 0.82rem;
+  line-height: 1.9;
+  rotate: -2deg;
+}
+
+.lv-phase__steps {
+  display: grid;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.lv-phase__steps li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  column-gap: 0.85rem;
+}
+
+.lv-phase__n {
+  grid-row: span 2;
+  color: var(--red);
+  font-family: var(--serif);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.lv-phase__steps h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lv-phase__steps p {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--soft);
+}
+
+/* the turning point, scribbled between the two semesters */
+.lv-path__turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 9.5rem;
+  color: var(--red);
+  font-family: var(--font-hand);
+  font-size-adjust: var(--hand-size-adjust);
+  -webkit-text-stroke: var(--hand-stroke) currentColor;
+  font-size: 0.8rem;
+  line-height: 1.9;
+  text-align: center;
+  rotate: -4deg;
+}
+
+.lv-path__turn svg {
+  width: 5.5rem;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---- getting started: the big panel ---- */
@@ -2173,38 +2217,27 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
 
 /* ---- responsive ---- */
 @media (max-width: 960px) {
-  .lv-qa {
+  .lv-ask {
     grid-template-columns: 1fr;
   }
 
-  /* stacked: the arc gives way to the mark on its own */
-  .lv-qa__arc {
-    height: 9rem;
-    margin: 0;
+  /* stacked: the two semesters one above the other, the note pointing down */
+  .lv-path {
+    grid-template-columns: minmax(0, 36rem);
+    justify-content: center;
+    justify-items: stretch;
   }
 
-  .lv-qa__arc svg,
-  .lv-qa__dot {
-    display: none;
+  .lv-path__turn {
+    justify-self: center;
+    max-width: 15rem;
+    rotate: -2deg;
   }
 
-  .lv-qa__mark {
-    left: 50%;
-    width: 8rem;
-  }
-
-  .lv-road {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 2.5rem;
-  }
-
-  .lv-road li:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .lv-road .lv-road__big {
-    margin-bottom: 1rem;
+  .lv-path__turn svg {
+    width: 3.5rem;
+    rotate: 70deg;
+    margin-block: 0.5rem 0.25rem;
   }
 
   .lv-stage {
@@ -2254,16 +2287,10 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
     text-align: left;
   }
 
-  .lv-road,
   .lv-tiles,
   .lv-ux-grid,
   .lv-stagger {
     grid-template-columns: 1fr;
-  }
-
-  .lv-road li {
-    padding-left: 0;
-    border-left: 0;
   }
 
   .lv-stagger > div:nth-child(n) {
