@@ -16,7 +16,7 @@ const photos = [
   { src: '/assets/about/polaroid-1.jpg', alt: 'Melly sitting on a stone bench in an art gallery, framed paintings behind her', stack: [60, 57, -2], grid: [5, 8, -3] },
   { src: '/assets/about/polaroid-2.jpg', alt: 'Melly crossing stepping stones in a temple garden', stack: [60, 57, 5], grid: [115, 4, 1.5] },
   { src: '/assets/about/polaroid-3.jpg', alt: 'Melly in a camel coat outside a brick corner café', stack: [60, 57, -7], grid: [10, 108, -1] },
-  { src: '/assets/about/polaroid-4.jpg', alt: 'Melly taking a mirror selfie in a beige blazer, a window onto the river behind her', stack: [60, 57, 9], grid: [120, 104, 2] },
+  { src: '/assets/about/polaroid-4.jpg', alt: 'Melly ice skating in a blue knit jumper and white earmuffs, the lit-up Vienna City Hall and Christmas market behind her', stack: [60, 57, 9], grid: [120, 104, 2] },
 ]
 
 const open = ref(false)
