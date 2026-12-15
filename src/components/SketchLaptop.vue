@@ -32,7 +32,7 @@ function play() {
 
 // the reel starts once the lid has finished swinging open
 function onLidOpened(e) {
-  if (e.target === e.currentTarget && (e.propertyName === 'scale' || e.propertyName === 'transform')) play()
+  if (e.target === e.currentTarget && e.propertyName === 'clip-path') play()
 }
 
 // close the lid and rewind while the section is fully off screen, so the
@@ -178,16 +178,16 @@ onBeforeUnmount(() => {
   /* the lid is 800 of the base's 960; its height fits the screen below */
   width: 83.33%;
   aspect-ratio: 800 / 569;
-  /* folded down onto the hinge. A flat 2D unfold rather than a 3D rotateX:
-     Safari smears the pencil filters and blacks out the video inside a 3D
-     transform, and from the front the two look the same anyway. */
-  transform-origin: 50% 100%;
-  scale: 1 0.03;
+  /* closed: hidden behind the hinge. It opens by rising out of the base,
+     revealed from the bottom edge up. Never scaled or rotated: Safari paints
+     the pencil filters while squashed and then stretches them into streaks
+     (and blacks out the video) under any transform animation. */
+  clip-path: inset(100% -2% -2% -2%);
 }
 /* animates on the way open only: closing happens off screen, instantly */
 .is-open .laptop__lid {
-  scale: none;
-  transition: scale 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  clip-path: inset(-2% -2% -2% -2%);
+  transition: clip-path 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* the screen sits inside the drawn bezel (24 in from the sides and top,
@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .laptop__lid,
   .is-open .laptop__lid {
-    scale: none;
+    clip-path: none;
     transition: none;
   }
   .laptop__device {
