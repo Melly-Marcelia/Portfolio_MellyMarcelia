@@ -15,7 +15,10 @@ const POSTER = '/assets/works/luxcrime-desktop.jpg'
 
 const section = ref(null)
 const video = ref(null)
+// open: the lid is swinging up; settled: it has landed and the reel plays
 const open = ref(false)
+const settled = ref(false)
+let settleTimer
 let opener
 let watcher
 let reduceMotion = false
@@ -30,15 +33,32 @@ function play() {
   v.play()?.catch(() => {})
 }
 
-// the reel starts once the lid has finished swinging open
-function onLidOpened(e) {
-  if (e.target === e.currentTarget && e.propertyName === 'clip-path') play()
+// The lid swings open in 3D. Its sketched frame is an image (filters baked
+// in), which Safari can transform cleanly; live SVG filters and video would
+// smear or go black there. Once it lands the transform is dropped (settled)
+// and only then does the video show and play.
+function settle() {
+  clearTimeout(settleTimer)
+  if (!open.value || settled.value) return
+  settled.value = true
+  play()
+}
+function onLidLanded(e) {
+  if (e.target === e.currentTarget && e.propertyName === 'transform') settle()
+}
+function swing() {
+  open.value = true
+  if (reduceMotion) return settle()
+  // in case transitionend never comes (tab in the background)
+  settleTimer = setTimeout(settle, 1500)
 }
 
 // close the lid and rewind while the section is fully off screen, so the
 // whole opening plays again on the next visit
 function reset() {
+  clearTimeout(settleTimer)
   open.value = false
+  settled.value = false
   const v = video.value
   if (v) {
     v.pause()
@@ -50,15 +70,13 @@ onMounted(() => {
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (typeof IntersectionObserver === 'undefined') {
     open.value = true
-    play()
-    return
+    return settle()
   }
   // open each time the section's top passes the middle of the screen
   opener = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting || open.value) return
-      open.value = true
-      if (reduceMotion) play()
+      swing()
     },
     { rootMargin: '0px 0px -50% 0px' },
   )
@@ -70,6 +88,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  clearTimeout(settleTimer)
   opener?.disconnect()
   watcher?.disconnect()
   video.value?.pause()
@@ -77,7 +96,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="section" class="laptop" :class="{ 'is-open': open }">
+  <section ref="section" class="laptop" :class="{ 'is-open': open, 'is-settled': settled }">
     <RouterLink :to="{ name: 'works' }" class="laptop__link" aria-label="View projects">
       <div class="laptop__device" aria-hidden="true">
         <!-- crayon shadow on the table -->
@@ -85,30 +104,16 @@ onBeforeUnmount(() => {
           <ellipse cx="480" cy="30" rx="470" ry="22" />
         </svg>
 
-        <div class="laptop__lid" @transitionend="onLidOpened">
-          <div class="laptop__screen">
-            <!-- the first frame as a still, so the screen is never blank before the reel plays -->
-            <img class="laptop__still" :src="POSTER" alt="" loading="lazy" decoding="async" />
-            <video ref="video" :poster="POSTER" preload="none" muted playsinline loop></video>
+        <div class="laptop__hinge">
+          <div class="laptop__lid" @transitionend="onLidLanded">
+            <div class="laptop__screen">
+              <!-- the first frame as a still: on screen while the lid swings and until the reel plays -->
+              <img class="laptop__still" :src="POSTER" alt="" decoding="async" />
+              <video ref="video" :poster="POSTER" preload="none" muted playsinline loop></video>
+            </div>
+            <!-- the pencil-sketched frame, as an image so it can swing in 3D (see the file) -->
+            <img class="laptop__sketch" src="/assets/works/laptop-lid-sketch.svg" alt="" decoding="async" />
           </div>
-          <svg class="laptop__sketch" viewBox="0 0 800 569" focusable="false">
-            <!-- pink crayon bezel: outer edge minus the screen -->
-            <path
-              class="laptop__fill"
-              fill-rule="evenodd"
-              d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z
-                 M26 24 H774 Q776 24 776 26 V549 Q776 551 774 551 H26 Q24 551 24 549 V26 Q24 24 26 24 Z"
-            />
-            <g class="laptop__ink">
-              <path d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z" />
-              <rect x="24" y="24" width="752" height="527" rx="2" />
-              <circle cx="400" cy="14" r="3" />
-            </g>
-            <!-- second, lighter pass: the doubled line of a sketch -->
-            <g class="laptop__ink laptop__ink--echo">
-              <path d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z" />
-            </g>
-          </svg>
         </div>
 
         <svg class="laptop__base" viewBox="0 0 960 40" focusable="false">
@@ -173,21 +178,30 @@ onBeforeUnmount(() => {
 }
 
 /* ---- lid ----------------------------------------------------------------- */
-.laptop__lid {
+.laptop__hinge {
   position: relative;
   /* the lid is 800 of the base's 960; its height fits the screen below */
   width: 83.33%;
   aspect-ratio: 800 / 569;
-  /* closed: hidden behind the hinge. It opens by rising out of the base,
-     revealed from the bottom edge up. Never scaled or rotated: Safari paints
-     the pencil filters while squashed and then stretches them into streaks
-     (and blacks out the video) under any transform animation. */
-  clip-path: inset(100% -2% -2% -2%);
 }
-/* animates on the way open only: closing happens off screen, instantly */
+
+.laptop__lid {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  /* folded shut onto the base */
+  transform: perspective(1800px) rotateX(-90deg);
+  backface-visibility: hidden;
+}
+/* swings on the way open only: closing happens off screen, instantly */
 .is-open .laptop__lid {
-  clip-path: inset(-2% -2% -2% -2%);
-  transition: clip-path 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform: perspective(1800px) rotateX(0deg);
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+/* landed: no transform left at all, so Safari draws the video normally */
+.is-settled .laptop__lid {
+  transform: none;
+  transition: none;
 }
 
 /* the screen sits inside the drawn bezel (24 in from the sides and top,
@@ -214,12 +228,21 @@ onBeforeUnmount(() => {
   object-fit: fill;
 }
 
+.laptop__screen video {
+  visibility: hidden;
+}
+.is-settled .laptop__screen video {
+  visibility: visible;
+}
+
+/* the image has 12 units of room around the 800 × 569 lid for the wobble */
 .laptop__sketch {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  top: -2.109%;
+  left: -1.5%;
+  width: 103%;
+  height: 104.218%;
+  max-width: none;
   pointer-events: none;
 }
 
@@ -269,10 +292,6 @@ onBeforeUnmount(() => {
   stroke-linejoin: round;
   filter: url(#pencil-a);
 }
-.laptop__ink circle {
-  fill: var(--color-surface);
-  stroke-width: 2;
-}
 .laptop__ink--echo {
   stroke-width: 1.8;
   opacity: 0.4;
@@ -317,15 +336,12 @@ onBeforeUnmount(() => {
     margin-left: 0;
     font-size: 0.9rem;
   }
-  .laptop__ink {
-    stroke-width: 4;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .laptop__lid,
   .is-open .laptop__lid {
-    clip-path: none;
+    transform: none;
     transition: none;
   }
   .laptop__device {

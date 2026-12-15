@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 824 593" width="824" height="593">
+  <!-- The sketched laptop lid (SketchLaptop.vue), as an image so it can swing
+       open in 3D: Safari smears live SVG filters inside a 3D transform, but an
+       image's filters are baked in when it loads. Same paths and pencil
+       filters as App.vue; light theme colours (ink #1a1517, accent #e01e6e).
+       The viewBox has 12 units of room around the 800 x 569 lid for the wobble. -->
+  <defs>
+    <filter id="pencil-a" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" result="line" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.3" numOctaves="2" seed="8" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.55" result="tooth" />
+      <feComposite in="line" in2="tooth" operator="in" />
+    </filter>
+    <filter id="pencil-b" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="17" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="G" yChannelSelector="R" result="line" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.3 0.9" numOctaves="2" seed="21" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.6" result="tooth" />
+      <feComposite in="line" in2="tooth" operator="in" />
+    </filter>
+    <filter id="pencil-fill" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble" />
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <!-- pink crayon bezel, off-register with the outline -->
+  <path fill="#e01e6e" fill-rule="evenodd" opacity="0.5" transform="translate(3 3)" filter="url(#pencil-fill)"
+        d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z M26 24 H774 Q776 24 776 26 V549 Q776 551 774 551 H26 Q24 551 24 549 V26 Q24 24 26 24 Z" />
+  <g fill="none" stroke="#1a1517" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil-a)">
+    <path d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z" />
+    <rect x="24" y="24" width="752" height="527" rx="2" />
+    <circle cx="400" cy="14" r="3" fill="#ffffff" stroke-width="2" />
+  </g>
+  <!-- second, lighter pass: the doubled line of a sketch -->
+  <g fill="none" stroke="#1a1517" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.4" transform="translate(2 -1.5)" filter="url(#pencil-b)">
+    <path d="M22 4 H778 Q796 4 796 22 V555 Q796 565 786 565 H14 Q4 565 4 555 V22 Q4 4 22 4 Z" />
+  </g>
+</svg>
