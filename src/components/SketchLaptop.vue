@@ -23,13 +23,16 @@ let reduceMotion = false
 function play() {
   const v = video.value
   if (!v) return
+  // Safari only autoplays when muted is set as an attribute too
+  v.muted = true
+  v.setAttribute('muted', '')
   if (!v.src) v.src = VIDEO
   v.play()?.catch(() => {})
 }
 
 // the reel starts once the lid has finished swinging open
 function onLidOpened(e) {
-  if (e.target === e.currentTarget && e.propertyName === 'transform') play()
+  if (e.target === e.currentTarget && (e.propertyName === 'scale' || e.propertyName === 'transform')) play()
 }
 
 // close the lid and rewind while the section is fully off screen, so the
@@ -84,6 +87,8 @@ onBeforeUnmount(() => {
 
         <div class="laptop__lid" @transitionend="onLidOpened">
           <div class="laptop__screen">
+            <!-- the first frame as a still, so the screen is never blank before the reel plays -->
+            <img class="laptop__still" :src="POSTER" alt="" loading="lazy" decoding="async" />
             <video ref="video" :poster="POSTER" preload="none" muted playsinline loop></video>
           </div>
           <svg class="laptop__sketch" viewBox="0 0 800 569" focusable="false">
@@ -161,8 +166,6 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  perspective: 1800px;
-  perspective-origin: 50% 30%;
   transition: translate var(--transition);
 }
 .laptop__link:hover .laptop__device {
@@ -175,13 +178,16 @@ onBeforeUnmount(() => {
   /* the lid is 800 of the base's 960; its height fits the screen below */
   width: 83.33%;
   aspect-ratio: 800 / 569;
+  /* folded down onto the hinge. A flat 2D unfold rather than a 3D rotateX:
+     Safari smears the pencil filters and blacks out the video inside a 3D
+     transform, and from the front the two look the same anyway. */
   transform-origin: 50% 100%;
-  transform: rotateX(-88deg);
+  scale: 1 0.03;
 }
 /* animates on the way open only: closing happens off screen, instantly */
 .is-open .laptop__lid {
-  transform: none;
-  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  scale: none;
+  transition: scale 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* the screen sits inside the drawn bezel (24 in from the sides and top,
@@ -194,7 +200,7 @@ onBeforeUnmount(() => {
   border-radius: 2px;
   background: var(--color-ink);
 }
-.laptop__screen video {
+.laptop__screen :is(video, img) {
   /* the recording is 1092 × 678 with black bands around the site, which
      fills x 70–1022, y 11–678 (952 × 667). Size the video so exactly that
      area lines up with the screen and the bands fall outside it. */
@@ -319,7 +325,7 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .laptop__lid,
   .is-open .laptop__lid {
-    transform: none;
+    scale: none;
     transition: none;
   }
   .laptop__device {
