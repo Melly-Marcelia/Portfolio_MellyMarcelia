@@ -2,6 +2,7 @@
 import HeroSection from '@/components/HeroSection.vue'
 import WorksCarousel from '@/components/WorksCarousel.vue'
 import StatementSection from '@/components/StatementSection.vue'
+import SketchLaptop from '@/components/SketchLaptop.vue'
 import FeaturedProjects from '@/components/FeaturedProjects.vue'
 </script>
 
@@ -13,6 +14,7 @@ import FeaturedProjects from '@/components/FeaturedProjects.vue'
       <WorksCarousel />
     </div>
     <StatementSection />
+    <SketchLaptop />
     <FeaturedProjects />
   </div>
 </template>

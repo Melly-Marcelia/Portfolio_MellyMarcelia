@@ -9,8 +9,17 @@ export const site = {
     'Digital experience design student based in Brussels, specialized in UI/UX, front-end development, and interactive experiences.',
 
   statement: {
-    title: 'Turning Ambiguity into Clarity',
+    // shown as two rows
+    title: ['Designing, building, and refining', 'as one continuous process.'],
+    // not shown on the site right now: kept for later use
     body: 'I work across product strategy, UX, and high-fidelity visual design to turn vague problem statements into structured product thinking and intuitive interfaces that are both functional and visually refined.',
+    // the layers of that process, in order
+    steps: [
+      { title: 'Listen & understand', text: 'Understand your business, users, and real goals' },
+      { title: 'Shape & plan', text: 'Turning insight into structure, flows, and priorities' },
+      { title: 'Design & polish', text: 'Visual language, UX, and iteration' },
+      { title: 'Build & test', text: 'Make a clickable prototype and test it with real users' },
+    ],
   },
 
   contact: {

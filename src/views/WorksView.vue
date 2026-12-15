@@ -15,6 +15,13 @@ const shown = computed(() =>
     ? projects
     : projects.filter((p) => p.category === active.value),
 )
+
+// pick a category; on phones (chips in one scrolling line) also slide the
+// tapped chip fully into view if it was half off the edge
+function pick(cat, e) {
+  active.value = cat
+  e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' })
+}
 </script>
 
 <template>
@@ -38,7 +45,7 @@ const shown = computed(() =>
           class="works__filter pencil enter-up"
           :class="{ 'is-active': active === cat }"
           :style="{ '--enter-delay': `${380 + i * 60}ms`, '--enter-y': '14px' }"
-          @click="active = cat"
+          @click="pick(cat, $event)"
         >
           {{ cat }}
         </button>
@@ -128,6 +135,31 @@ const shown = computed(() =>
 @media (max-width: 560px) {
   .works__grid {
     grid-template-columns: 1fr;
+  }
+
+  /* phones: the chips stay on one line and scroll sideways, running out to
+     the screen edges, fading out at the edges so it's clear there's more */
+  .works__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+    margin-inline: calc(var(--page-gutter) * -1);
+    /* room for the pencil lines, which wobble a hair outside each chip */
+    padding: 0.35rem var(--page-gutter);
+    margin-block: -0.35rem calc(2.5rem - 0.35rem);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
+    mask: linear-gradient(90deg, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
+  }
+  .works__filters::-webkit-scrollbar {
+    display: none;
+  }
+  .works__filter {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
   }
 }
 </style>
