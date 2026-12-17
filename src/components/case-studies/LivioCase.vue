@@ -3,7 +3,7 @@
  * Livio: case study.
  *
  * Built as a product showcase in the "Cuzy" Behance format, dressed in
- * Livio's own brand: one cream page split by thin white seams, each section
+ * Livio's own brand: one cream page with yellow bands, each section
  * opening with an outlined pill and a two-tone statement (the point in ink,
  * the rest dimmed) set in the headline face, then one strong visual:
  *
@@ -216,7 +216,7 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
 <template>
   <div class="lv">
     <!-- ── the question: research notes pinned up, then the problem and my idea ── -->
-    <section class="lv-sec">
+    <section class="lv-sec lv-sec--yellow">
       <div class="lv-wrap">
         <div class="lv-head lv-head--end lv-head--wide">
           <span v-reveal class="lv-pill">The question</span>
@@ -274,7 +274,7 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
     </section>
 
     <!-- ── the process: semester 3 on my own → semester 4 as a team ── -->
-    <section class="lv-sec">
+    <section class="lv-sec lv-sec--yellow">
       <div class="lv-wrap">
         <div class="lv-head lv-head--center">
           <span v-reveal class="lv-pill">The process</span>
@@ -705,10 +705,15 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
   padding-inline: var(--page-gutter);
 }
 
-/* sections meet on a thin white seam */
+/* sections meet edge to edge, no seam between them */
 .lv-sec {
   padding-block: var(--sec);
-  border-top: 6px solid #fff;
+}
+/* same colour on both sides: one section's worth of breathing room, not two
+   paddings stacked into a big empty band */
+.lv-sec:not(.lv-sec--yellow) + .lv-sec:not(.lv-sec--yellow),
+.lv-sec--yellow + .lv-sec--yellow {
+  padding-top: 0;
 }
 
 .lv-mark {
@@ -1089,6 +1094,38 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
   background: var(--cream);
 }
 
+/* ── the question + the process: on Livio yellow, green notes and cards,
+   brown and red doing the quieter text ── */
+.lv-sec--yellow {
+  --dim: rgba(94, 80, 77, 0.78);
+  --soft: var(--brown);
+  --line: rgba(94, 80, 77, 0.22);
+  background: var(--yellow);
+}
+.lv-sec--yellow .lv-ask__label {
+  color: var(--red);
+}
+.lv-sec--yellow .lv-note {
+  background: var(--green);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.05),
+    0 1rem 1.5rem -1.1rem rgba(94, 80, 77, 0.6);
+}
+/* paper tape, so it shows against the yellow */
+.lv-sec--yellow .lv-note::before {
+  background: rgba(255, 248, 238, 0.8);
+}
+.lv-sec--yellow .lv-hi {
+  background-image: linear-gradient(100deg, rgba(177, 214, 121, 0) 0.3%, rgba(177, 214, 121, 0.95) 2%, rgba(177, 214, 121, 0.85) 96%, rgba(177, 214, 121, 0) 99.5%);
+}
+.lv-sec--yellow .lv-pill {
+  box-shadow: 0 0 0 4px rgba(219, 0, 50, 0.12);
+}
+.lv-sec--yellow .lv-phase,
+.lv-sec--yellow .lv-phase--team {
+  background: var(--green);
+}
+
 .lv-phase__head {
   display: flex;
   flex-wrap: wrap;
@@ -1303,6 +1340,10 @@ const strip = ['For You', 'Nourish', 'Activities', 'Profile', 'Seasonal food', '
   position: relative;
   z-index: 1;
   padding-top: var(--sec);
+}
+/* "open" already leaves a short bottom pad; together they make one --sec */
+.lv-sec--open + .lv-duo {
+  padding-top: calc(var(--sec) - clamp(2rem, 5vw, 4rem));
 }
 
 .lv-duo__band {
